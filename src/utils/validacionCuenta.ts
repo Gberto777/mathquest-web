@@ -1,6 +1,7 @@
 /*
  * Validación de los formularios de cuenta en el navegador, para avisar antes de enviar.
  * Los límites coinciden con la base de datos (nombre 1–40) y con Supabase Auth (contraseña ≥ 8).
+ * Además, una contraseña nueva debe mezclar letras y números (ver también utils/seguridad.ts).
  */
 
 export const NOMBRE_MAX = 40
@@ -26,6 +27,7 @@ export function errorEmail(email: string): string | null {
 export function errorPassword(password: string): string | null {
   if (password.length < PASSWORD_MIN) return `La contraseña debe tener al menos ${PASSWORD_MIN} caracteres.`
   if (password.length > PASSWORD_MAX) return `La contraseña puede tener como máximo ${PASSWORD_MAX} caracteres.`
+  if (!/\p{L}/u.test(password) || !/\d/.test(password)) return 'La contraseña debe tener letras y al menos un número.'
   return null
 }
 
