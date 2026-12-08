@@ -254,7 +254,7 @@ function PantallaSalaDocente({ servicio, codigo, estadisticas = null }: Pantalla
         ))}
       </div>
 
-      {pestaña === 'progreso' && estadisticas && <PanelProgreso servicio={estadisticas} sala={sala} />}
+      {pestaña === 'progreso' && estadisticas && <PanelProgreso servicio={estadisticas} sala={sala} crearReto={(datos) => servicio.crearReto(sala.id, datos)} />}
       {pestaña === 'retos' && <PanelRetos servicio={servicio} sala={sala} />}
       {pestaña === 'ranking' && estadisticas && <TablaRanking servicio={estadisticas} salaId={sala.id} titulo="Ranking de la sala" />}
 
