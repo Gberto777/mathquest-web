@@ -29,3 +29,7 @@ dist-ssr
 
 # Archivos de trabajo del inspector de diseño
 .taste-skill/
+
+# Binarios del juego 3D (se generan con Godot; ver docs/mejoras-web.md)
+public/descargas/*.apk
+public/juego3d/
