@@ -1,0 +1,1 @@
+Aquí va MathQuestRunner.apk (exportado desde Godot). No se sube a git por su tamaño.
