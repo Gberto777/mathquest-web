@@ -56,7 +56,7 @@ export function SegunCarga<T>({
 
 /** Barras de porcentaje de fallos por operación (sumas, restas, multiplicaciones). */
 export function BarrasErrores({ errores }: { errores: ErroresOperacion[] }) {
-  if (errores.length === 0) return <p className="text-indigo-500">Todavía no hay respuestas.</p>
+  if (errores.length === 0) return <p className="text-indigo-500">Todavía no hay respuestas: aparecerán cuando se jueguen partidas.</p>
   const peor = errores.reduce((a, b) => (b.porcentaje_fallo > a.porcentaje_fallo ? b : a))
   return (
     <div className="flex flex-col gap-3">

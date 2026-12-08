@@ -16,6 +16,8 @@ import GameView from '../GameView'
 import SecondaryButton from '../SecondaryButton'
 import StatusMessage from '../StatusMessage'
 import { EnlaceTexto } from '../cuenta/Formulario'
+import AyudaModulo from '../ayuda/AyudaModulo'
+import { AYUDAS } from '../../utils/ayudas'
 
 /** Cada cuánto el alumno avisa de que sigue conectado (el docente lo ve "conectado" 2 minutos). */
 export const LATIDO_MS = 30_000
@@ -148,6 +150,7 @@ function JuegoEnSala({ servicio, sala, yo, estadisticas }: JuegoEnSalaProps) {
         logrosNuevos={logrosNuevos}
       />
 
+      {!game.isActive && <AyudaModulo {...AYUDAS.salaAlumno} />}
       <GameView
         game={game}
         startBanner={

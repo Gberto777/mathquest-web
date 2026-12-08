@@ -15,6 +15,8 @@ import SecondaryButton from '../SecondaryButton'
 import StatusMessage from '../StatusMessage'
 import FormularioSala from './FormularioSala'
 import { EstadoSalaInsignia } from './PanelDocente'
+import AyudaModulo from '../ayuda/AyudaModulo'
+import { AYUDAS } from '../../utils/ayudas'
 
 interface PantallaSalaDocenteProps {
   servicio: ServicioSalas
@@ -174,6 +176,7 @@ function PantallaSalaDocente({ servicio, codigo, estadisticas = null }: Pantalla
           ⬅ Mis salas
         </a>
       </header>
+      <AyudaModulo {...AYUDAS.salaDocente} />
 
       <Cabecera sala={sala} />
 

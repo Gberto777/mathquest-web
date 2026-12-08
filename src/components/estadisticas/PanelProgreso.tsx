@@ -61,7 +61,7 @@ function PanelProgreso({ servicio, sala, descargar = descargarExcel }: PanelProg
         <SegunCarga carga={alumnos} recargar={recargarAlumnos}>
           {(filas) =>
             filas.length === 0 ? (
-              <p className="text-indigo-500">Todavía no hay alumnos en la sala.</p>
+              <p className="text-indigo-500">Todavía no hay alumnos en la sala. Comparte el código para que entren: su progreso aparecerá aquí en cuanto jueguen.</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[36rem] text-left">

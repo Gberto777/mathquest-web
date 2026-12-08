@@ -9,6 +9,8 @@ import { AVATARES, emojiAvatar, type IdAvatar } from '../../utils/avatares'
 import { ICONO_TEMA, NOMBRE_TEMA } from '../../utils/codigoSala'
 import { NOMBRE_MAX, errorNombre, normalizarNombre } from '../../utils/validacionCuenta'
 import { BarrasErrores, Cifra, Panel, SegunCarga } from './Comunes'
+import AyudaModulo from '../ayuda/AyudaModulo'
+import { AYUDAS } from '../../utils/ayudas'
 
 const NOMBRE_ORIGEN: Record<OrigenPartida, string> = { web: 'Web', movil: 'App', godot: 'MathQuest 3D' }
 
@@ -93,7 +95,7 @@ function EditarPerfil({ servicio, usuario, alTerminar }: { servicio: ServicioEst
 }
 
 function Historial({ partidas }: { partidas: PartidaResumen[] }) {
-  if (partidas.length === 0) return <p className="text-indigo-500">Aún no has terminado ninguna partida.</p>
+  if (partidas.length === 0) return <p className="text-indigo-500">Aún no has terminado ninguna partida. Empieza en Práctica rápida: tus partidas aparecerán aquí.</p>
   return (
     <div className="overflow-x-auto">
       <table className="w-full min-w-[30rem] text-left">
@@ -165,6 +167,7 @@ function PantallaPerfil({ servicio, usuario }: { servicio: ServicioEstadisticas;
           </a>
         </div>
       </header>
+      <AyudaModulo {...AYUDAS.perfil} />
 
       {editando && <EditarPerfil servicio={servicio} usuario={usuario} alTerminar={() => setEditando(false)} />}
 

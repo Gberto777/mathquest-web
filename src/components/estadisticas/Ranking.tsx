@@ -4,11 +4,13 @@ import type { ServicioEstadisticas } from '../../supabase/servicioEstadisticas'
 import type { FilaRanking, PeriodoRanking } from '../../supabase/tipos'
 import { emojiAvatar } from '../../utils/avatares'
 import { Panel, SegunCarga } from './Comunes'
+import AyudaModulo from '../ayuda/AyudaModulo'
+import { AYUDAS } from '../../utils/ayudas'
 
 const MEDALLA: Record<number, string> = { 1: '🥇', 2: '🥈', 3: '🥉' }
 
 function Filas({ filas }: { filas: FilaRanking[] }) {
-  if (filas.length === 0) return <p className="py-4 text-indigo-500">Todavía no hay partidas terminadas en este periodo.</p>
+  if (filas.length === 0) return <p className="py-4 text-indigo-500">Todavía no hay partidas terminadas en este periodo. Juega una partida con tu cuenta para aparecer aquí.</p>
   return (
     <ol className="flex flex-col gap-1" aria-label="Ranking">
       {filas.map((f) => (
@@ -80,6 +82,7 @@ export default function PantallaRanking({ servicio }: { servicio: ServicioEstadi
           🎮 Jugar
         </a>
       </header>
+      <AyudaModulo {...AYUDAS.ranking} />
       <TablaRanking servicio={servicio} titulo="Mejores puntuaciones" />
     </section>
   )
