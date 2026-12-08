@@ -7,6 +7,8 @@ import { routeToHash } from '../../utils/routes'
 import SecondaryButton from '../SecondaryButton'
 import StatusMessage from '../StatusMessage'
 import FormularioSala from './FormularioSala'
+import AyudaModulo from '../ayuda/AyudaModulo'
+import { AYUDAS } from '../../utils/ayudas'
 
 interface PanelDocenteProps {
   servicio: ServicioSalas
@@ -197,6 +199,7 @@ function PanelDocente({ servicio, yo }: PanelDocenteProps) {
           )}
         </div>
       </header>
+      <AyudaModulo {...AYUDAS.panelDocente} />
 
       {creando && (
         <div className="rounded-3xl bg-white p-5 shadow-[0_6px_0_0_rgba(0,0,0,0.15)]">

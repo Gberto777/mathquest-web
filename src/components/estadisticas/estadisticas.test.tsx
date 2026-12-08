@@ -161,6 +161,33 @@ describe('progreso de la sala', () => {
   })
 })
 
+describe('alertas: necesitan apoyo', () => {
+  it('marca a quien falla mucho una operación y crea un reto de repaso con un clic', async () => {
+    const crearReto = vi.fn(async () => {})
+    const servicio = estadisticasFalsas()
+    render(<PanelProgreso servicio={servicio} sala={SALA} crearReto={crearReto} />)
+
+    const lista = await screen.findByRole('list', { name: /necesitan apoyo/i })
+    // Ana tiene 10 respuestas y falla el 75 % de las multiplicaciones; Beto aún tiene muy pocas respuestas.
+    expect(within(lista).getByText('Ana')).toBeTruthy()
+    expect(within(lista).getByText('Falla el 75 % de las multiplicaciones.')).toBeTruthy()
+    expect(within(lista).queryByText('Beto')).toBeNull()
+    expect(servicio.erroresPorOperacion).toHaveBeenCalledWith({ salaId: 's1', usuarioId: 'ana' })
+
+    fireEvent.click(screen.getByRole('button', { name: /crear reto de repaso: multiplicaciones \(1 alumno\)/i }))
+    expect(await screen.findByText(/reto «repaso de multiplicaciones» creado/i)).toBeTruthy()
+    expect(crearReto).toHaveBeenCalledWith(expect.objectContaining({ tema: 'multiplicacion', meta_aciertos: 10, dificultad: 'facil' }))
+    expect((screen.getByRole('button', { name: /reto de multiplicaciones creado/i }) as HTMLButtonElement).disabled).toBe(true)
+  })
+
+  it('si nadie va mal, lo dice', async () => {
+    const servicio = estadisticasFalsas()
+    servicio.erroresPorOperacion = vi.fn(async () => [{ operacion: 'suma' as const, respuestas: 10, fallos: 1, porcentaje_fallo: 10 }])
+    render(<PanelProgreso servicio={servicio} sala={SALA} />)
+    expect(await screen.findByText(/nadie necesita apoyo/i)).toBeTruthy()
+  })
+})
+
 describe('retos del docente', () => {
   function salasFalsas(retos: RetoConProgreso[] = []) {
     return {

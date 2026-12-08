@@ -11,6 +11,7 @@ import {
 } from '../../utils/validacionCuenta'
 import StatusMessage from '../StatusMessage'
 import { CampoTexto, EnlaceTexto, FormularioCuenta } from './Formulario'
+import MedidorPassword from './MedidorPassword'
 
 function PantallaRegistro() {
   const { registrarse } = useAuth()
@@ -82,6 +83,7 @@ function PantallaRegistro() {
         maxLength={PASSWORD_MAX}
         autoComplete="new-password"
       />
+      <MedidorPassword password={password} />
       <CampoTexto
         etiqueta="Repite la contraseña"
         type="password"

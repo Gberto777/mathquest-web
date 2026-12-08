@@ -26,7 +26,9 @@ describe('validación de cuenta', () => {
 
   it('contraseña: entre 8 y 72 caracteres', () => {
     expect(errorPassword('1234567')).toMatch(/al menos 8/)
-    expect(errorPassword('12345678')).toBeNull()
+    expect(errorPassword('12345678')).toMatch(/letras y al menos un número/)
+    expect(errorPassword('abcdefgh')).toMatch(/letras y al menos un número/)
+    expect(errorPassword('clave2026')).toBeNull()
     expect(errorPassword('x'.repeat(73))).toMatch(/máximo 72/)
   })
 

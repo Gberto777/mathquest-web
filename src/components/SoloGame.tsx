@@ -10,6 +10,8 @@ import { ICONO_TEMA, NOMBRE_TEMA, nivelInicialDeTema } from '../utils/codigoSala
 import AvisosPartida from './AvisosPartida'
 import GameView from './GameView'
 import SecondaryButton from './SecondaryButton'
+import AyudaModulo from './ayuda/AyudaModulo'
+import { AYUDAS } from '../utils/ayudas'
 
 interface SoloGameProps {
   /** Usuario de Firebase; null si no hay Firebase y se juega sin guardar. */
@@ -83,6 +85,7 @@ function SoloGame({ uid, onJoinClass, onTeacher, api = null, diario }: SoloGameP
             : `🎯 Reto del día: ${game.totalCorrect} de ${diario.meta_aciertos} aciertos`}
         </p>
       )}
+      {!game.isActive && !diario && <AyudaModulo {...AYUDAS.practica} />}
       <GameView
         game={game}
         startBanner={

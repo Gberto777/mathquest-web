@@ -1,5 +1,6 @@
 import { useCallback, useMemo, type ReactNode } from 'react'
 import { AuthProvider } from './auth/AuthProvider'
+import VigilanteInactividad from './auth/VigilanteInactividad'
 import ClassroomScreen from './components/ClassroomScreen'
 import BotonCuenta from './components/cuenta/BotonCuenta'
 import PantallaCuenta from './components/cuenta/PantallaCuenta'
@@ -227,12 +228,14 @@ function App({ servicioAuth, servicioUsuarios, servicioSalas, servicioEstadistic
     return (
       <AuthProvider servicio={servicio} alRecuperar={goResetPassword}>
         <PaginaInicio />
+        <VigilanteInactividad />
       </AuthProvider>
     )
   }
 
   return (
     <AuthProvider servicio={servicio} alRecuperar={goResetPassword}>
+      <VigilanteInactividad />
       <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-linear-to-br from-indigo-500 via-purple-500 to-pink-400 px-4 pt-16 pb-10 font-game">
         {/* Decoración de fondo */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none">

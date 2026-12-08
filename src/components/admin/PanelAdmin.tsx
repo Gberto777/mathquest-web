@@ -17,6 +17,8 @@ import {
 import SecondaryButton from '../SecondaryButton'
 import StatusMessage from '../StatusMessage'
 import DialogoUsuario from './DialogoUsuario'
+import AyudaModulo from '../ayuda/AyudaModulo'
+import { AYUDAS } from '../../utils/ayudas'
 
 interface PanelAdminProps {
   servicio: ServicioUsuarios
@@ -256,6 +258,7 @@ function PanelAdmin({ servicio, yo, estadisticas = null }: PanelAdminProps) {
           ⬅ Mi cuenta
         </a>
       </header>
+      <AyudaModulo {...AYUDAS.admin} />
 
       {estadisticas && <ResumenSistema servicio={estadisticas} />}
 

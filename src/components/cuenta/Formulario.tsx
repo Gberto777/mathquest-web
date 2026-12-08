@@ -33,6 +33,8 @@ interface FormularioCuentaProps {
   children: ReactNode
   /** Enlaces bajo el botón (¿olvidaste tu contraseña?, crear cuenta…). */
   pie?: ReactNode
+  /** Si hay texto, el formulario está bloqueado: se muestra el aviso y el botón no se puede pulsar. */
+  bloqueo?: string | null
 }
 
 /** Estructura común de las pantallas de cuenta: título, campos, error y botón de enviar. */
@@ -47,6 +49,7 @@ export function FormularioCuenta({
   errorPorDefecto,
   children,
   pie,
+  bloqueo,
 }: FormularioCuentaProps) {
   const [error, setError] = useState<string | null>(null)
   const [enviando, setEnviando] = useState(false)
@@ -64,7 +67,9 @@ export function FormularioCuenta({
       await enviar()
     } catch (e) {
       console.error(e)
-      setError(mensajeDeError(e, errorPorDefecto))
+      // Un error puede traer su propio aviso para el usuario (p. ej. cuántos intentos quedan).
+      const aviso = (e as { aviso?: unknown } | null)?.aviso
+      setError(typeof aviso === 'string' ? aviso : mensajeDeError(e, errorPorDefecto))
     } finally {
       setEnviando(false)
     }
@@ -83,9 +88,13 @@ export function FormularioCuenta({
       <form onSubmit={alEnviar} className="flex w-full flex-col items-center gap-4" noValidate>
         {children}
         <div className="min-h-7" role="alert">
-          {error && <p className="animate-shake font-semibold text-rose-200">⚠️ {error}</p>}
+          {bloqueo ? (
+            <p className="rounded-2xl bg-rose-950/40 px-4 py-3 font-semibold text-rose-100">🔒 {bloqueo}</p>
+          ) : (
+            error && <p className="animate-shake font-semibold text-rose-200">⚠️ {error}</p>
+          )}
         </div>
-        <GameButton type="submit" disabled={enviando}>
+        <GameButton type="submit" disabled={enviando || Boolean(bloqueo)}>
           {enviando ? `⏳ ${textoEnviando}` : textoBoton}
         </GameButton>
       </form>

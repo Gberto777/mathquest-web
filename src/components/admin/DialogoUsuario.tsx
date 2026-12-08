@@ -3,6 +3,7 @@ import { mensajeDeError } from '../../supabase/errores'
 import type { CambiosUsuario, NuevoUsuario } from '../../supabase/servicioUsuarios'
 import type { Rol, Usuario } from '../../supabase/tipos'
 import { NOMBRE_ROL } from '../../utils/acceso'
+import MedidorPassword from '../cuenta/MedidorPassword'
 import {
   NOMBRE_MAX,
   PASSWORD_MAX,
@@ -126,7 +127,7 @@ function DialogoUsuario(props: DialogoUsuarioProps) {
               <Campo etiqueta="Correo">
                 <Entrada type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="ana@colegio.edu" />
               </Campo>
-              <Campo etiqueta="Contraseña inicial" ayuda="Mínimo 8 caracteres. El usuario podrá cambiarla desde «Mi cuenta».">
+              <Campo etiqueta="Contraseña inicial" ayuda="Mínimo 8 caracteres, con letras y números. El usuario podrá cambiarla desde «Mi cuenta».">
                 <Entrada
                   type="text"
                   value={password}
@@ -136,6 +137,7 @@ function DialogoUsuario(props: DialogoUsuarioProps) {
                   spellCheck={false}
                 />
               </Campo>
+              <MedidorPassword password={password} claro />
             </>
           )}
 

@@ -1,22 +1,26 @@
 import { useCallback, useState } from 'react'
 import { useCarga } from '../../hooks/useCarga'
 import { mensajeDeError } from '../../supabase/errores'
+import type { DatosReto } from '../../supabase/servicioSalas'
 import type { ServicioEstadisticas } from '../../supabase/servicioEstadisticas'
 import type { Sala } from '../../supabase/tipos'
 import { emojiAvatar } from '../../utils/avatares'
 import { haceCuanto } from '../../utils/codigoSala'
 import { descargarExcel, hojasDeProgreso, nombreArchivo, textoOperacion } from '../../utils/excel'
 import { BarrasErrores, Panel, SegunCarga } from './Comunes'
+import PanelApoyo from './PanelApoyo'
 
 interface PanelProgresoProps {
   servicio: ServicioEstadisticas
   sala: Sala
   /** Para los tests: sustituye la descarga real del archivo. */
   descargar?: typeof descargarExcel
+  /** Crea un reto en la sala (botón de "Necesitan apoyo"). */
+  crearReto?: (datos: DatosReto) => Promise<void>
 }
 
 /** Progreso de la clase: cada alumno, las operaciones donde más se falla y la exportación a Excel. */
-function PanelProgreso({ servicio, sala, descargar = descargarExcel }: PanelProgresoProps) {
+function PanelProgreso({ servicio, sala, descargar = descargarExcel, crearReto }: PanelProgresoProps) {
   const [alumnos, recargarAlumnos] = useCarga(useCallback(() => servicio.estadisticasSala(sala.id), [servicio, sala.id]))
   const [errores, recargarErrores] = useCarga(useCallback(() => servicio.erroresPorOperacion({ salaId: sala.id }), [servicio, sala.id]))
   const [dificiles, recargarDificiles] = useCarga(useCallback(() => servicio.operacionesDificiles({ salaId: sala.id }), [servicio, sala.id]))
@@ -42,6 +46,7 @@ function PanelProgreso({ servicio, sala, descargar = descargarExcel }: PanelProg
 
   return (
     <div className="flex flex-col gap-5">
+      {alumnos.estado === 'listo' && <PanelApoyo servicio={servicio} sala={sala} alumnos={alumnos.datos} crearReto={crearReto} />}
       <Panel
         titulo="Progreso por alumno"
         accion={
@@ -61,7 +66,7 @@ function PanelProgreso({ servicio, sala, descargar = descargarExcel }: PanelProg
         <SegunCarga carga={alumnos} recargar={recargarAlumnos}>
           {(filas) =>
             filas.length === 0 ? (
-              <p className="text-indigo-500">Todavía no hay alumnos en la sala.</p>
+              <p className="text-indigo-500">Todavía no hay alumnos en la sala. Comparte el código para que entren: su progreso aparecerá aquí en cuanto jueguen.</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[36rem] text-left">

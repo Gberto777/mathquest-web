@@ -4,6 +4,7 @@ import type { Usuario } from '../../supabase/tipos'
 import { NOMBRE_ROL } from '../../utils/acceso'
 import { emojiAvatar } from '../../utils/avatares'
 import SecondaryButton from '../SecondaryButton'
+import GuiaBienvenida from '../ayuda/GuiaBienvenida'
 
 const claseAccion =
   'flex items-center justify-center gap-2 rounded-2xl bg-white px-5 py-4 text-lg font-bold text-indigo-900 shadow-[0_5px_0_0_rgba(0,0,0,0.15)] transition-transform hover:-translate-y-0.5 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-white'
@@ -11,10 +12,13 @@ const claseAccion =
 function PantallaCuenta({ usuario }: { usuario: Usuario }) {
   const { cerrarSesion } = useAuth()
   const [saliendo, setSaliendo] = useState(false)
+  const [verGuia, setVerGuia] = useState(false)
   const esDocente = usuario.rol === 'docente' || usuario.rol === 'admin'
 
   return (
     <section className="flex w-full max-w-md animate-pop flex-col items-center gap-6 text-center">
+      {/* La primera vez se abre sola; el botón de abajo la vuelve a mostrar. */}
+      <GuiaBienvenida key={String(verGuia)} usuarioId={usuario.id} rol={usuario.rol} forzar={verGuia} alCerrar={() => setVerGuia(false)} />
       <div className="flex size-28 items-center justify-center rounded-full bg-white/20 text-7xl ring-4 ring-white/40" aria-hidden="true">
         {emojiAvatar(usuario.avatar)}
       </div>
@@ -55,6 +59,10 @@ function PantallaCuenta({ usuario }: { usuario: Usuario }) {
           🔏 Cambiar contraseña
         </a>
       </nav>
+
+      <button type="button" onClick={() => setVerGuia(true)} className="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-amber-300">
+        💡 Ver la guía de bienvenida
+      </button>
 
       <SecondaryButton
         disabled={saliendo}

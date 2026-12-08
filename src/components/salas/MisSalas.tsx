@@ -4,6 +4,8 @@ import { ICONO_TEMA, NOMBRE_TEMA, esCodigoSalaValido, normalizarCodigoSala } fro
 import { routeToHash } from '../../utils/routes'
 import { CampoTexto, EnlaceTexto, FormularioCuenta } from '../cuenta/Formulario'
 import { EstadoSalaInsignia } from './PanelDocente'
+import AyudaModulo from '../ayuda/AyudaModulo'
+import { AYUDAS } from '../../utils/ayudas'
 
 interface MisSalasProps {
   servicio: ServicioSalas
@@ -30,6 +32,7 @@ function MisSalas({ servicio }: MisSalasProps) {
 
   return (
     <div className="flex w-full max-w-md flex-col items-center gap-8">
+      <AyudaModulo {...AYUDAS.misSalas} />
       <FormularioCuenta
         icono="🏫"
         titulo="Unirme a una sala"

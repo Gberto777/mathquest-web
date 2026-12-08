@@ -8,6 +8,12 @@ import './inicio.css'
 /** Capturas reales del juego en Godot (public/inicio). */
 const img = (nombre: string) => `${import.meta.env.BASE_URL}inicio/${nombre}.webp`
 
+/** APK del juego 3D (exportado con Godot) y versión web del juego, servidos junto a esta página. */
+const APK_JUEGO = `${import.meta.env.BASE_URL}descargas/MathQuestRunner.apk`
+const JUEGO_WEB = `${import.meta.env.BASE_URL}juego3d/index.html`
+/** APK de la app compañera, compilado con Expo (EAS Build). */
+const APK_APP = 'https://expo.dev/artifacts/eas/9hAN339YuMpuxCphMDa4dp4VVkWQBdFnk4zSeeJpCSQ.apk'
+
 const REGIONES = [
   {
     campo: 'campo-bosque',
@@ -105,9 +111,9 @@ const PREGUNTAS = [
       'Tu nombre, tu correo y cada respuesta de tus partidas (la operación y el número que elegiste), para que tu progreso y el de la clase se puedan seguir. La base de datos solo deja ver tus partidas a ti, a tu docente y al administrador.',
   },
   {
-    pregunta: '¿Cuándo sale para Android?',
+    pregunta: '¿Cómo lo instalo en Android?',
     respuesta:
-      'El juego 3D todavía no está publicado como APK. Cuando lo esté, aparecerá en la sección de descargas de esta página.',
+      'En Descargas encuentras el APK del juego 3D y el de la app compañera. Ábrelo en el celular y, si Android lo pide, permite instalar apps de esta fuente.',
   },
 ]
 
@@ -501,7 +507,7 @@ function PaginaInicio() {
             Descargas
           </h2>
           <p data-entra style={{ '--orden': 1 } as CSSProperties}>
-            Lo que ya puedes usar hoy y lo que llega pronto. Todo comparte la misma cuenta y el mismo progreso.
+            Todo está disponible hoy y comparte la misma cuenta y el mismo progreso.
           </p>
 
           <div className="mq-categoria">
@@ -513,11 +519,17 @@ function PaginaInicio() {
               <p>Sumas, restas y tablas en cualquier navegador, sin instalar nada.</p>
               <a href={routeToHash({ name: 'solo' })}>Jugar ahora</a>
             </Item>
-            <Item imagen="menu" nombre="MathQuest 3D para Android" listo={false}>
-              <p>El juego completo en el celular: las cuatro regiones, los héroes y el Rey del Caos. El APK aparecerá aquí.</p>
+            <Item imagen="menu" nombre="MathQuest 3D para Android" listo>
+              <p>El juego completo en el celular: las cuatro regiones, los héroes y el Rey del Caos.</p>
+              <a href={APK_JUEGO} download>
+                Descargar APK (61 MB)
+              </a>
             </Item>
-            <Item imagen="castillo" nombre="MathQuest 3D en el navegador" listo={false}>
-              <p>La misma aventura en 3D, para jugarla desde la web sin descargar nada.</p>
+            <Item imagen="castillo" nombre="MathQuest 3D en el navegador" listo>
+              <p>La misma aventura en 3D, para jugarla desde la web sin descargar nada (mejor en computadora).</p>
+              <a href={JUEGO_WEB} target="_blank" rel="noopener">
+                Jugar en el navegador
+              </a>
             </Item>
           </ul>
 
@@ -530,8 +542,11 @@ function PaginaInicio() {
               <p>El docente crea la sala y comparte el código; los alumnos entran desde la web y juegan.</p>
               <a href={routeToHash({ name: 'myRooms' })}>Entrar con un código</a>
             </Item>
-            <Item imagen="rey-del-caos" nombre="App compañera" listo={false}>
+            <Item imagen="rey-del-caos" nombre="App compañera" listo>
               <p>Tu perfil, tu progreso, tus salas y el reto del día, en el celular.</p>
+              <a href={APK_APP} target="_blank" rel="noopener">
+                Descargar APK
+              </a>
             </Item>
           </ul>
         </section>

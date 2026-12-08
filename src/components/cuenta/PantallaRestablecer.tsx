@@ -3,6 +3,7 @@ import { useAuth } from '../../auth/contexto'
 import { PASSWORD_MAX, errorConfirmacion, errorPassword, primerError } from '../../utils/validacionCuenta'
 import StatusMessage from '../StatusMessage'
 import { CampoTexto, EnlaceTexto, FormularioCuenta } from './Formulario'
+import MedidorPassword from './MedidorPassword'
 
 /**
  * Elegir una contraseña nueva. Se llega desde el enlace del correo de recuperación (que inicia
@@ -46,6 +47,7 @@ function PantallaRestablecer() {
         autoComplete="new-password"
         autoFocus
       />
+      <MedidorPassword password={password} />
       <CampoTexto
         etiqueta="Repite la contraseña"
         type="password"
